@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Page</title>
+    <title>The Archive | Edit Member</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <div th:insert="navbar.html"></div>
-<h1>Edit this User</h1>
-<hr>
-<form method="post" action="updateUser">
+<main class="museum-shell"><p class="museum-kicker">Member record</p><h1>Edit user.</h1>
+<form class="museum-form" method="post" action="updateUser">
 
-  Id:<input type="text" th:value="${user.getId()}" name="id" readonly><br><br>
-  Username:<input type="text" th:value="${user.getUsername()}" name="username"><br><br>
+  <label>Id<input type="text" th:value="${user.getId()}" name="id" readonly></label>
+  <label>Username<input type="text" th:value="${user.getUsername()}" name="username"></label>
 <input type="hidden" th:value="${user.getPassword()}" name="password">
 
   <input type="submit" value="EDIT!!!">
 
 </form>
+</main>
 
 </body>
 </html>
