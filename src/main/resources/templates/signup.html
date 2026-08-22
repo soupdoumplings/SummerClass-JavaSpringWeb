@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Signup</title>
+    <title>The Archive | Join</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="auth-page">
 
-<h1> Please Signup from here:</h1>
-<hr>
-<form method="post" action="signup">
-Username: <input type="text" name="username"><br><br>
-  Password: <input type="password" name="password"><br><br>
-    Email: <input type="email" name="email"><br><br>
-  <input type="submit" value="Signup!!!">
+<main class="auth-card">
+<p class="museum-kicker">The members' register</p>
+<h1>Join the archive.</h1>
+<form class="museum-form" method="post" action="signup">
+<label>Username <input type="text" name="username"></label>
+<label>Password <input type="password" name="password"></label>
+<label>Email <input type="email" name="email"></label>
+<input type="submit" value="Signup!!!">
 </form>
+<p class="museum-note">Already a member? <a href="login">Sign in</a></p>
+</main>
 </body>
 </html>
