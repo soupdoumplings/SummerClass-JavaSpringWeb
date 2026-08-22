@@ -29,9 +29,17 @@ h2 { font-size:clamp(2rem,4vw,4rem); line-height:.95; }
 .home-hero { min-height:60vh; display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:end; }
 .home-hero-copy { padding-bottom:2rem; position:relative; z-index:1; }
 .home-hero-copy h1 span { color:var(--clay); display:block; }
-.home-hero-art { height:min(58vw,570px); position:relative; background:linear-gradient(145deg,#1d1b1a,#554132); overflow:hidden; }
-.home-hero-art::before { content:'ART'; position:absolute; left:-.1em; bottom:-.2em; color:var(--clay); font:600 clamp(7rem,18vw,16rem)/.7 'Playfair Display',serif; }
-.home-hero-art::after { content:'CURATED\A MOMENTS'; white-space:pre; position:absolute; right:1.25rem; top:1.25rem; color:#f7efe3; font:500 .7rem/1.6 'DM Mono',monospace; letter-spacing:.12em; text-align:right; }
+.home-hero-art { height:min(58vw,570px); position:relative; overflow:hidden; background:#191715; isolation:isolate; }
+.home-hero-art img { width:100%; height:100%; object-fit:cover; object-position:47% 25%; filter:saturate(.9) contrast(1.08); }
+.home-hero-art::before { content:'THE\A ART'; white-space:pre; position:absolute; left:-.05em; top:.02em; color:#ee3515; font:600 clamp(6rem,16vw,14rem)/.67 'Playfair Display',serif; z-index:1; mix-blend-mode:screen; }
+.home-hero-art::after { content:'No. 01\A VERMEER, c. 1665\A \A OPEN DAILY\A 10:00—18:00'; white-space:pre; position:absolute; right:1.25rem; top:1.25rem; color:#f7efe3; font:500 .62rem/1.6 'DM Mono',monospace; letter-spacing:.1em; text-align:right; z-index:1; text-shadow:0 1px 8px #000; }
+.art-caption { display:flex; justify-content:space-between; gap:1rem; padding:.75rem 0 0; color:var(--muted); font:500 .58rem 'DM Mono',monospace; letter-spacing:.09em; text-transform:uppercase; }
+.collection-strip { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:4rem; position:relative; z-index:1; }
+.collection-card { display:grid; grid-template-columns:120px 1fr; gap:1rem; padding:.7rem; border-top:1px solid var(--ink); background:rgba(238,229,217,.55); text-decoration:none; transition:background .2s,transform .2s; }
+.collection-card:hover { background:#efe1d4; transform:translateY(-3px); }
+.collection-card img { width:120px; height:140px; object-fit:cover; }
+.collection-card strong { display:block; margin-top:.4rem; font:600 1.65rem/.95 'Playfair Display',serif; }
+.collection-card small { color:var(--muted); font:.62rem 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
 .museum-btn,.museum-shell input[type=submit] { display:inline-flex; align-items:center; justify-content:center; min-height:3.15rem; padding:.85rem 1.35rem; border:1px solid var(--ink); background:var(--ink); color:var(--ivory); text-decoration:none; font:500 .68rem 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:transform .2s,background .2s; }
 .museum-btn:hover,.museum-shell input[type=submit]:hover { background:var(--clay-dark); border-color:var(--clay-dark); color:#fff; transform:translateY(-2px); }
 .museum-table { width:100%; border-collapse:collapse; margin-top:3rem; position:relative; z-index:1; }
@@ -55,7 +63,13 @@ h2 { font-size:clamp(2rem,4vw,4rem); line-height:.95; }
 
 /* Auth */
 .auth-page { display:grid; place-items:center; padding:2rem; }
-.auth-card { width:min(100%,480px); min-height:530px; padding:clamp(2rem,6vw,4.5rem); background:rgba(255,253,248,.95); box-shadow:var(--shadow); position:relative; }
+.auth-layout { width:min(1080px,100%); min-height:610px; display:grid; grid-template-columns:1fr minmax(360px,.85fr); background:rgba(255,253,248,.95); box-shadow:var(--shadow); }
+.auth-exhibit { position:relative; overflow:hidden; background:#111; }
+.auth-exhibit img { width:100%; height:100%; object-fit:cover; object-position:center; opacity:.94; }
+.auth-exhibit::before { content:'THE\A ART\A IS\A ALWAYS\A ALIVE'; white-space:pre; position:absolute; left:.3rem; bottom:.3rem; color:#ef3818; font:600 clamp(4rem,9vw,8rem)/.72 'Playfair Display',serif; z-index:1; mix-blend-mode:screen; }
+.auth-exhibit p { position:absolute; top:1.5rem; right:1.5rem; z-index:1; margin:0; color:#fffdf8; font:.62rem 'DM Mono',monospace; letter-spacing:.12em; text-align:right; text-transform:uppercase; }
+.auth-card { width:min(100%,480px); min-height:530px; padding:clamp(2rem,6vw,4.5rem); background:rgba(255,253,248,.95); position:relative; }
+.auth-layout .auth-card { width:100%; min-height:610px; box-shadow:none; }
 .auth-card::before { content:'✦'; position:absolute; top:1.4rem; right:1.65rem; color:var(--clay); font-size:1.3rem; }
 .auth-card h1,.auth-card h3 { font-size:clamp(2.7rem,7vw,4.5rem); line-height:.85; margin:1.6rem 0 2.3rem; color:var(--ink); }
 .auth-card h1::after,.auth-card h3::after { content:'MEMBER ACCESS'; display:block; margin-top:1rem; color:var(--clay-dark); font:500 .62rem 'DM Mono',monospace; letter-spacing:.15em; }
@@ -77,4 +91,4 @@ h2 { font-size:clamp(2rem,4vw,4rem); line-height:.95; }
 .museum-note { margin-top:1.5rem; color:var(--muted); font-size:.85rem; text-align:center; }
 .museum-note a { color:var(--clay-dark); }
 
-@media (max-width:700px) { .museum-shell { width:calc(100% - 1.5rem); margin:.75rem auto; padding:2rem 1.25rem; } .home-hero { grid-template-columns:1fr; gap:1.5rem; } .home-hero-art { height:300px; } .gallery-header { display:block; } .gallery-header .museum-lede { margin-bottom:0; } .gallery-upload { align-items:flex-start; flex-direction:column; } .museum-table { display:block; overflow-x:auto; } }
+@media (max-width:700px) { .museum-shell { width:calc(100% - 1.5rem); margin:.75rem auto; padding:2rem 1.25rem; } .home-hero { grid-template-columns:1fr; gap:1.5rem; } .home-hero-art { height:380px; } .collection-strip { grid-template-columns:1fr; } .gallery-header { display:block; } .gallery-header .museum-lede { margin-bottom:0; } .gallery-upload { align-items:flex-start; flex-direction:column; } .museum-table { display:block; overflow-x:auto; } .auth-layout { grid-template-columns:1fr; } .auth-exhibit { min-height:285px; } .auth-layout .auth-card { min-height:0; } }
