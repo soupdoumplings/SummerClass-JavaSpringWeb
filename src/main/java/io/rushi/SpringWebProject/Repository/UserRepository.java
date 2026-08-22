@@ -13,4 +13,6 @@ public interface UserRepository extends JpaRepository<UserTable, Integer> {
     //join queries
 
  boolean existsByUsernameAndPassword(String un,String pwd);
+
+ UserTable findByUsername(String username);
 }

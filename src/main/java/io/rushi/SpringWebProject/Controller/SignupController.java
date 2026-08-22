@@ -6,9 +6,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -27,6 +27,9 @@ public class SignupController {
     @Autowired
     private JavaMailSender mailSender;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
 
 @GetMapping("/signup")
     public String signup() {
@@ -40,12 +43,9 @@ public class SignupController {
     String password=request.getParameter("password");
     String email=request.getParameter("email");
 
-    //MD5 Hashing - Crackable
-    String hashPassword = DigestUtils.md5DigestAsHex(password.getBytes());
-
     UserTable uc = new UserTable();
     uc.setUsername(username);
-    uc.setPassword(hashPassword);
+    uc.setPassword(passwordEncoder.encode(password));
 
     uRepo.save(uc);
 
@@ -56,9 +56,6 @@ public class SignupController {
     message.setText("Welcome to the mickey mouse club house" + username + "Want some Cupcakes?");
     // mailSender.send(message);
 
-
-    System.out.println(username);
-    System.out.println(password);
 
     //Model ko m bhanne object le message lera gako -> login.html lai
     //message lai attribute bhaninchha model ko bhasa ma

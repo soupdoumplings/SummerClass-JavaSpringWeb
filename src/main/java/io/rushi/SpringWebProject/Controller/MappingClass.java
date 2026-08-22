@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
@@ -18,6 +19,9 @@ public class MappingClass {
 
     @Autowired
     private UserRepository uRepo;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
 @GetMapping("/") //url pattern for mapping
     public String openFirstPage()
@@ -39,17 +43,13 @@ public class MappingClass {
     }
 
     @PostMapping("/login")
-    public String loginPost(HttpServletRequest request, Model m, HttpSession httpSession)
+    public String loginPost(HttpServletRequest request, Model m)
     {
 String username= request.getParameter("username");
 String password = request.getParameter("password");
-        System.out.println(username);
-        System.out.println(password);
+        UserTable user = uRepo.findByUsername(username);
 
-   String hashPassword = DigestUtils.md5DigestAsHex(password.getBytes());
-
-        if(uRepo.existsByUsernameAndPassword(username,hashPassword) )
-        {
+        if (user != null && passwordMatches(password, user)) {
             List<UserTable> totalUsers = uRepo.findAll();
             m.addAttribute("totalUsers", totalUsers);
 
@@ -66,6 +66,24 @@ String password = request.getParameter("password");
         //those data as parameters in controller.
 
 
+    }
+
+    private boolean passwordMatches(String rawPassword, UserTable user) {
+        String storedPassword = user.getPassword();
+
+        if (storedPassword != null && storedPassword.startsWith("$2")) {
+            return passwordEncoder.matches(rawPassword, storedPassword);
+        }
+
+        // Upgrade legacy MD5 passwords after a successful login.
+        String legacyHash = DigestUtils.md5DigestAsHex(rawPassword.getBytes());
+        if (legacyHash.equals(storedPassword)) {
+            user.setPassword(passwordEncoder.encode(rawPassword));
+            uRepo.save(user);
+            return true;
+        }
+
+        return false;
     }
     @GetMapping("/home")
     public String homeGet(Model m)
