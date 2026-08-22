@@ -2,14 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Home Page</title>
+    <title>The Archive | Home</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <div th:insert="navbar.html"></div>
-<h1>Welcome to the home page.</h1>
-<hr>
+<main class="museum-shell">
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <p class="museum-kicker">Private digital collection</p>
+        <h1>Keep the <span>extraordinary.</span></h1>
+        <p class="museum-lede">A quiet place to preserve, revisit, and share the images that deserve to be held onto.</p>
+        <a class="museum-btn" href="gallery">Enter the gallery</a>
+    </div>
+    <div class="home-hero-art" aria-hidden="true"></div>
+</section>
 
-<table class="table">
+<table class="museum-table">
 <tr>
     <td>Id</td>
     <td>Username</td>
@@ -36,6 +45,8 @@
     </tr>
 
 </table>
+</main>
+<script src="/js/museum.js"></script>
 
 </body>
 </html>
