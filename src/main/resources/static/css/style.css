@@ -1,88 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
-@import url('https://fonts.googleapis.com/css?family=Numans');
+:root { --ink:#211d1a; --paper:#f5f0e8; --ivory:#fffdf8; --clay:#b4683f; --clay-dark:#87452b; --gold:#b79455; --line:rgba(33,29,26,.16); --muted:#746b63; --shadow:0 22px 60px rgba(46,32,23,.14); }
+* { box-sizing:border-box; }
+html { min-height:100%; background:#d9cabb; }
+body { min-height:100vh; margin:0; color:var(--ink); background:radial-gradient(circle at 85% 5%,rgba(180,104,63,.20),transparent 25rem), linear-gradient(112deg,#d1a17e 0 30%,#ebe5da 30% 100%); font-family:'DM Sans',sans-serif; letter-spacing:.01em; }
+body::before { content:''; position:fixed; inset:0; pointer-events:none; opacity:.28; background-image:repeating-linear-gradient(0deg,rgba(75,54,38,.07) 0 1px,transparent 1px 4px); mix-blend-mode:multiply; }
+a { color:inherit; }
+.museum-shell { width:min(1240px,calc(100% - 3rem)); margin:2.6rem auto; padding:clamp(1.6rem,4vw,4.8rem); background:rgba(255,253,248,.92); border:1px solid rgba(255,255,255,.7); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.museum-shell::after { content:'THE GALLERY · DIGITAL COLLECTION'; position:absolute; right:-4.2rem; bottom:2.8rem; color:rgba(33,29,26,.035); font:600 clamp(2rem,7vw,6rem)/1 'Playfair Display',serif; white-space:nowrap; transform:rotate(-90deg); transform-origin:right bottom; pointer-events:none; }
+.museum-kicker { display:flex; align-items:center; gap:.75rem; margin:0 0 1rem; color:var(--clay-dark); font:500 .7rem 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
+.museum-kicker::before { content:'+'; font:1.7rem/0 'DM Sans',sans-serif; }
+h1,h2,h3 { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.045em; }
+h1 { font-size:clamp(3rem,8vw,7rem); line-height:.82; margin:0; }
+h2 { font-size:clamp(2rem,4vw,4rem); line-height:.95; }
+.museum-lede { max-width:38rem; margin:1.6rem 0 0; color:var(--muted); font-size:1.06rem; line-height:1.7; }
 
-html,body{
-    background-image: url('http://getwallpapers.com/wallpaper/full/a/5/d/544750.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    height: 100%;
-    font-family: 'Numans', sans-serif;
-}
+/* Navigation */
+.navbar.museum-nav { padding:1.25rem clamp(1.4rem,4vw,4rem); background:rgba(255,253,248,.94)!important; border-bottom:1px solid var(--line); position:relative; z-index:5; }
+.museum-nav .navbar-brand { color:var(--ink)!important; font:600 clamp(1.45rem,3vw,2rem)/1 'Playfair Display',serif; letter-spacing:-.08em; }
+.museum-nav .navbar-brand::before { content:'✦'; color:var(--clay); font:1rem 'DM Sans',sans-serif; padding-right:.5rem; vertical-align:middle; }
+.museum-nav .navbar-nav { gap:.35rem; margin-left:auto; align-items:center; }
+.museum-nav .nav-link { color:var(--ink)!important; padding:.55rem .75rem!important; font:500 .68rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; transition:color .2s; }
+.museum-nav .nav-link:hover,.museum-nav .nav-link.active { color:var(--clay-dark)!important; }
+.museum-nav .nav-link.disabled { opacity:1; color:var(--muted)!important; }
+.museum-nav .navbar-toggler { border:0; box-shadow:none!important; }
 
-.container{
-    height: 100%;
-    align-content: center;
-}
+/* Home and utility screens */
+.home-hero { min-height:60vh; display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:end; }
+.home-hero-copy { padding-bottom:2rem; position:relative; z-index:1; }
+.home-hero-copy h1 span { color:var(--clay); display:block; }
+.home-hero-art { height:min(58vw,570px); position:relative; background:linear-gradient(145deg,#1d1b1a,#554132); overflow:hidden; }
+.home-hero-art::before { content:'ART'; position:absolute; left:-.1em; bottom:-.2em; color:var(--clay); font:600 clamp(7rem,18vw,16rem)/.7 'Playfair Display',serif; }
+.home-hero-art::after { content:'CURATED\A MOMENTS'; white-space:pre; position:absolute; right:1.25rem; top:1.25rem; color:#f7efe3; font:500 .7rem/1.6 'DM Mono',monospace; letter-spacing:.12em; text-align:right; }
+.museum-btn,.museum-shell input[type=submit] { display:inline-flex; align-items:center; justify-content:center; min-height:3.15rem; padding:.85rem 1.35rem; border:1px solid var(--ink); background:var(--ink); color:var(--ivory); text-decoration:none; font:500 .68rem 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:transform .2s,background .2s; }
+.museum-btn:hover,.museum-shell input[type=submit]:hover { background:var(--clay-dark); border-color:var(--clay-dark); color:#fff; transform:translateY(-2px); }
+.museum-table { width:100%; border-collapse:collapse; margin-top:3rem; position:relative; z-index:1; }
+.museum-table td { padding:1rem .5rem; border-bottom:1px solid var(--line); vertical-align:middle; }
+.museum-table tr:first-child td { color:var(--clay-dark); font:500 .68rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.museum-table input[type=submit] { min-height:2.45rem; padding:.6rem .85rem; background:transparent; color:var(--ink); }
+.museum-table input[type=submit]:hover { color:#fff; }
 
-.card{
-    height: 370px;
-    margin-top: auto;
-    margin-bottom: auto;
-    width: 400px;
-    background-color: rgba(0,0,0,0.5) !important;
-}
+/* Gallery */
+.gallery-header { display:flex; justify-content:space-between; gap:2rem; align-items:end; padding-bottom:2rem; border-bottom:1px solid var(--line); }
+.gallery-header h1 { color:var(--clay); }
+.gallery-upload { margin:2rem 0 3rem; padding:1.6rem; border:1px solid var(--line); background:rgba(180,104,63,.08); display:flex; gap:1rem; align-items:center; flex-wrap:wrap; position:relative; z-index:1; }
+.gallery-upload p { margin:0 auto 0 0; font:500 .72rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.gallery-upload input[type=file] { max-width:17rem; font-size:.8rem; }
+.gallery-upload input[type=file]::file-selector-button { margin-right:.8rem; padding:.7rem .9rem; border:1px solid var(--ink); background:var(--ivory); font:500 .65rem 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+.gallery-grid { columns:3 240px; column-gap:1.25rem; position:relative; z-index:1; }
+.gallery-piece { break-inside:avoid; margin:0 0 1.25rem; padding:.55rem; background:var(--ivory); border:1px solid var(--line); box-shadow:0 10px 25px rgba(33,29,26,.08); transition:transform .28s ease,box-shadow .28s ease; }
+.gallery-piece:hover { transform:translateY(-7px) rotate(-.5deg); box-shadow:0 18px 36px rgba(33,29,26,.16); }
+.gallery-piece img { display:block; width:100%; max-height:490px; object-fit:cover; background:#ded5ca; }
+.gallery-piece::after { content:'DIGITAL ARCHIVE'; display:block; padding:.75rem .2rem .25rem; color:var(--muted); font:.55rem 'DM Mono',monospace; letter-spacing:.12em; }
 
-.social_icon span{
-    font-size: 60px;
-    margin-left: 10px;
-    color: #FFC312;
-}
+/* Auth */
+.auth-page { display:grid; place-items:center; padding:2rem; }
+.auth-card { width:min(100%,480px); min-height:530px; padding:clamp(2rem,6vw,4.5rem); background:rgba(255,253,248,.95); box-shadow:var(--shadow); position:relative; }
+.auth-card::before { content:'✦'; position:absolute; top:1.4rem; right:1.65rem; color:var(--clay); font-size:1.3rem; }
+.auth-card h1,.auth-card h3 { font-size:clamp(2.7rem,7vw,4.5rem); line-height:.85; margin:1.6rem 0 2.3rem; color:var(--ink); }
+.auth-card h1::after,.auth-card h3::after { content:'MEMBER ACCESS'; display:block; margin-top:1rem; color:var(--clay-dark); font:500 .62rem 'DM Mono',monospace; letter-spacing:.15em; }
+.auth-card .social_icon { display:none!important; }
+.auth-card .card { width:auto!important; height:auto!important; margin:0!important; background:transparent!important; border:0!important; }
+.auth-card .card-header,.auth-card .card-body,.auth-card .card-footer { padding:0; border:0; background:transparent; }
+.auth-card .input-group { margin-bottom:1.1rem!important; }
+.auth-card .input-group-text { width:2.75rem; justify-content:center; color:var(--clay-dark); background:#eee5d9; border:1px solid var(--line)!important; }
+.auth-card .form-control,.museum-form input { min-height:3.2rem; border:1px solid var(--line); border-radius:0; background:var(--ivory); color:var(--ink); box-shadow:none!important; }
+.auth-card .form-control:focus,.museum-form input:focus { border-color:var(--clay); }
+.auth-card .remember,.auth-card .links { color:var(--muted); font-size:.82rem; }
+.auth-card .remember input { width:auto; height:auto; margin:0 .45rem 0 0; }
+.auth-card .login_btn { float:none!important; width:100%; margin-top:1.2rem; border-radius:0; background:var(--ink); color:#fff; font:500 .68rem 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; min-height:3.2rem; }
+.auth-card .login_btn:hover { background:var(--clay-dark); color:#fff; }
+.auth-card a { color:var(--clay-dark); }
+.museum-form { display:grid; gap:1.15rem; margin-top:2rem; position:relative; z-index:1; }
+.museum-form label { display:grid; gap:.45rem; color:var(--clay-dark); font:500 .65rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.museum-form input[type=submit] { width:100%; margin-top:.6rem; }
+.museum-note { margin-top:1.5rem; color:var(--muted); font-size:.85rem; text-align:center; }
+.museum-note a { color:var(--clay-dark); }
 
-.social_icon span:hover{
-    color: white;
-    cursor: pointer;
-}
-
-.card-header h3{
-    color: white;
-}
-
-.social_icon{
-    position: absolute;
-    right: 20px;
-    top: -45px;
-}
-
-.input-group-prepend span{
-    width: 50px;
-    background-color: #FFC312;
-    color: black;
-    border:0 !important;
-}
-
-input:focus{
-    outline: 0 0 0 0  !important;
-    box-shadow: 0 0 0 0 !important;
-
-}
-
-.remember{
-    color: white;
-}
-
-.remember input
-{
-    width: 20px;
-    height: 20px;
-    margin-left: 15px;
-    margin-right: 5px;
-}
-
-.login_btn{
-    color: black;
-    background-color: #FFC312;
-    width: 100px;
-}
-
-.login_btn:hover{
-    color: black;
-    background-color: white;
-}
-
-.links{
-    color: white;
-}
-
-.links a{
-    margin-left: 4px;
-}
+@media (max-width:700px) { .museum-shell { width:calc(100% - 1.5rem); margin:.75rem auto; padding:2rem 1.25rem; } .home-hero { grid-template-columns:1fr; gap:1.5rem; } .home-hero-art { height:300px; } .gallery-header { display:block; } .gallery-header .museum-lede { margin-bottom:0; } .gallery-upload { align-items:flex-start; flex-direction:column; } .museum-table { display:block; overflow-x:auto; } }
