@@ -2,24 +2,27 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cloudinary Gallery</title>
+    <title>The Archive | Cloud Gallery</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <div th:insert="navbar.html"></div>
-<h1>This is cloudinary gallery page</h1>
-<hr>
-Upload your image!!Rawrrr
+<main class="museum-shell">
+<header class="gallery-header"><div><p class="museum-kicker">External collection</p><h1>Cloud Gallery</h1></div><p class="museum-lede">A connected archive for works preserved beyond the walls.</p></header>
+<section class="gallery-upload"><p>Add a new work to the cloud collection</p>
 <form method="post" action="/cloudinary" enctype="multipart/form-data">
 
     <input type="file" name="image">
     <input type="submit" value="UPLOAD IMAGE">
 
 </form>
+</section>
 
-<hr>
-<h4>Images from Cloudinary</h4>
-<span th:each="image:${cloudinary}">
+<p class="museum-kicker">Images from Cloudinary</p>
+<div class="gallery-grid"><span class="gallery-piece" th:each="image:${cloudinary}">
     <img th:src="${image.getImageUrl()}">
-</span>
+</span></div>
+</main>
+<script src="/js/museum.js"></script>
 </body>
 </html>
