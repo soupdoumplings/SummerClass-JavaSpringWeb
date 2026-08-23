@@ -31,7 +31,7 @@ h2 { font-size:clamp(2rem,4vw,4rem); line-height:.95; }
 .home-hero-copy h1 span { color:var(--clay); display:block; }
 .home-hero-art { height:min(58vw,570px); position:relative; overflow:hidden; background:#191715; isolation:isolate; }
 .home-hero-art img { width:100%; height:100%; object-fit:cover; object-position:47% 25%; filter:saturate(.9) contrast(1.08); }
-.home-hero-art::before { content:'THE\A ART'; white-space:pre; position:absolute; left:-.05em; top:.02em; color:#ee3515; font:600 clamp(6rem,16vw,14rem)/.67 'Playfair Display',serif; z-index:1; mix-blend-mode:screen; }
+.home-hero-art::before { content:'छवि'; white-space:pre; position:absolute; left:-.05em; top:.02em; color:#ee3515; font:600 clamp(6rem,16vw,14rem)/.67 'Playfair Display',serif; z-index:1; mix-blend-mode:screen; }
 .home-hero-art::after { content:'No. 01\A VERMEER, c. 1665\A \A OPEN DAILY\A 10:00—18:00'; white-space:pre; position:absolute; right:1.25rem; top:1.25rem; color:#f7efe3; font:500 .62rem/1.6 'DM Mono',monospace; letter-spacing:.1em; text-align:right; z-index:1; text-shadow:0 1px 8px #000; }
 .art-caption { display:flex; justify-content:space-between; gap:1rem; padding:.75rem 0 0; color:var(--muted); font:500 .58rem 'DM Mono',monospace; letter-spacing:.09em; text-transform:uppercase; }
 .collection-strip { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:4rem; position:relative; z-index:1; }
